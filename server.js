@@ -12,9 +12,14 @@ server.use(express.json());
 let database = [];
 
 
-server.get('/user', (req, res) => {
-  res.send({ });
+server.get('/', (req, res) => {
+  res.send({ Message: "Welcome to the server!" });
 });
+ 
+server.get('/users', (req, res) => {
+  res.send(database);
+});
+
 
 server.post("/auth/login", (req, res) => {
   const { username, password } = req.body;
